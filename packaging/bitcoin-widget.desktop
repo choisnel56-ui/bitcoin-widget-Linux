@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Widget Bitcoin
+GenericName=Cours du Bitcoin
+Comment=Cours du Bitcoin en direct, en euros ou en dollars, avec la courbe des dernières 24 heures
+Exec=bitcoin-widget
+Icon=bitcoin-widget
+Terminal=false
+Categories=Office;Finance;
+Keywords=bitcoin;btc;crypto;cours;prix;
+StartupWMClass=bitcoin-widget

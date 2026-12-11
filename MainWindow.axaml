@@ -1,0 +1,79 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BitcoinWidget.MainWindow"
+        Title="Bitcoin" Width="326" SizeToContent="Height"
+        WindowDecorations="None" CanResize="False" Topmost="True"
+        Background="Transparent" TransparencyLevelHint="Transparent"
+        Icon="/Assets/bitcoin-widget.png">
+
+    <Window.Styles>
+        <StyleInclude Source="/Commun/Styles.axaml"/>
+    </Window.Styles>
+
+    <LayoutTransformControl x:Name="Zoom">
+    <Border x:Name="Root" Classes="widget" Padding="14,10,14,10">
+        <Border.ContextMenu>
+            <ContextMenu>
+                <MenuItem x:Name="MenuEur" Header="Euro (EUR)" ToggleType="Radio" GroupName="devise" Click="OnEur"/>
+                <MenuItem x:Name="MenuUsd" Header="Dollar (USD)" ToggleType="Radio" GroupName="devise" Click="OnUsd"/>
+                <Separator/>
+                <MenuItem x:Name="MenuTopmost" Header="Toujours au premier plan" ToggleType="CheckBox" Click="OnToggleTopmost"/>
+                <MenuItem Header="Actualiser maintenant" Click="OnRefresh"/>
+                <MenuItem Header="Opacité">
+                    <MenuItem Header="100 %" Tag="1.0" Click="OnOpacity"/>
+                    <MenuItem Header="85 %" Tag="0.85" Click="OnOpacity"/>
+                    <MenuItem Header="70 %" Tag="0.7" Click="OnOpacity"/>
+                    <MenuItem Header="55 %" Tag="0.55" Click="OnOpacity"/>
+                </MenuItem>
+                <MenuItem x:Name="MenuStartup" Header="Démarrer à l'ouverture de session" ToggleType="CheckBox" Click="OnToggleStartup"/>
+                <Separator/>
+                <MenuItem Header="Réduire" Click="OnMinimize"/>
+                <MenuItem Header="Quitter" Click="OnQuit"/>
+            </ContextMenu>
+        </Border.ContextMenu>
+
+        <StackPanel>
+            <!-- En-tête : logo, titre, variation sur 24 h, boutons -->
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Grid Width="18" Height="18" Margin="0,0,7,0">
+                        <Ellipse Fill="#F7931A"/>
+                        <!-- Symbole ₿ dessiné : il ne dépend d'aucune police installée. -->
+                        <Path Stroke="White" StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Data="M2,1.5 L6,1.5 C8.3,1.5 8.3,5 6,5 L2,5 M2,5 L6.5,5 C9,5 9,8.5 6.5,8.5 L2,8.5 M2.5,1.5 L2.5,8.5 M3.5,0 L3.5,1.5 M5.5,0 L5.5,1.5 M3.5,8.5 L3.5,10 M5.5,8.5 L5.5,10">
+                            <Path.RenderTransform><RotateTransform Angle="14"/></Path.RenderTransform>
+                        </Path>
+                    </Grid>
+                    <TextBlock Text="BITCOIN" Classes="title" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="Change" Text="" FontSize="13" FontWeight="SemiBold" Margin="10,0,0,0"
+                               VerticalAlignment="Center" FontFeatures="+tnum"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button x:Name="PinBtn" Classes="icon" Click="OnToggleTopmost">
+                        <Path Data="M3.5,0.5 L8.5,0.5 M4.5,0.5 L4.5,4.5 L2,7 L10,7 L7.5,4.5 L7.5,0.5 M6,7 L6,11.5"/>
+                    </Button>
+                    <Button Classes="icon" ToolTip.Tip="Réduire" Click="OnMinimize">
+                        <Path Data="M0.5,5.5 L10.5,5.5"/>
+                    </Button>
+                    <Button Classes="icon" ToolTip.Tip="Fermer" Click="OnQuit">
+                        <Path Data="M0.5,0.5 L9.5,9.5 M9.5,0.5 L0.5,9.5"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- Cours -->
+            <TextBlock x:Name="Price" Text="…" Foreground="#F3EDED" FontSize="30" FontWeight="SemiBold"
+                       Margin="0,2,0,0" FontFeatures="+tnum"/>
+
+            <!-- Courbe des dernières 24 heures -->
+            <Canvas x:Name="Chart" Height="84" Margin="0,4,0,4" ClipToBounds="True">
+                <Path x:Name="Area" Fill="#33E3242B"/>
+                <Path x:Name="Line" Stroke="#E3242B" StrokeThickness="1.8" StrokeJoin="Round"/>
+            </Canvas>
+
+            <TextBlock x:Name="Updated" Text="Connexion…" Foreground="#9A8E90" FontSize="11"/>
+        </StackPanel>
+    </Border>
+    </LayoutTransformControl>
+</Window>
