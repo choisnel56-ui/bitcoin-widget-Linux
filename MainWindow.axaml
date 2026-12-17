@@ -35,7 +35,7 @@
         <StackPanel>
             <!-- En-tête : logo, titre, variation sur 24 h, boutons -->
             <Grid ColumnDefinitions="*,Auto">
-                <Grid ColumnDefinitions="Auto,Auto,*" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Grid Width="18" Height="18" Margin="0,0,7,0">
                         <Ellipse Fill="#F7931A"/>
                         <!-- Symbole ₿ dessiné : il ne dépend d'aucune police installée. -->
@@ -45,11 +45,8 @@
                             <Path.RenderTransform><RotateTransform Angle="14"/></Path.RenderTransform>
                         </Path>
                     </Grid>
-                    <TextBlock Grid.Column="1" Text="BITCOIN" Classes="title" VerticalAlignment="Center"/>
-                    <TextBlock Grid.Column="2" x:Name="Change" Text="" FontSize="13" FontWeight="SemiBold" Margin="10,0,6,0"
-                               VerticalAlignment="Center" FontFeatures="+tnum" TextTrimming="CharacterEllipsis"
-                               ToolTip.Tip="Variation sur 24 heures"/>
-                </Grid>
+                    <TextBlock Text="BITCOIN" Classes="title" VerticalAlignment="Center"/>
+                </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
                     <Button x:Name="PinBtn" Classes="icon" Click="OnToggleTopmost">
                         <Path Data="M3.5,0.5 L8.5,0.5 M4.5,0.5 L4.5,4.5 L2,7 L10,7 L7.5,4.5 L7.5,0.5 M6,7 L6,11.5"/>
@@ -63,9 +60,13 @@
                 </StackPanel>
             </Grid>
 
-            <!-- Cours -->
-            <TextBlock x:Name="Price" Text="…" Foreground="#F3EDED" FontSize="30" FontWeight="SemiBold"
-                       Margin="0,2,0,0" FontFeatures="+tnum"/>
+            <!-- Cours et variation sur 24 h -->
+            <Grid ColumnDefinitions="*,Auto" Margin="0,2,0,0">
+                <TextBlock x:Name="Price" Text="…" Foreground="#F3EDED" FontSize="30" FontWeight="SemiBold"
+                           FontFeatures="+tnum" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Grid.Column="1" x:Name="Change" Text="" FontSize="13" FontWeight="SemiBold" Margin="8,0,0,0"
+                           VerticalAlignment="Center" FontFeatures="+tnum"/>
+            </Grid>
 
             <!-- Courbe des dernières 24 heures -->
             <Canvas x:Name="Chart" Height="84" Margin="0,4,0,4" ClipToBounds="True">
