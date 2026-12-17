@@ -73,7 +73,7 @@ public partial class MainWindow : Window
                 var m = doc.RootElement[0];
                 Price.Text = Fmt(m.GetProperty("current_price").GetDouble(), cur);
                 var pc = m.TryGetProperty("price_change_percentage_24h", out var p) && p.ValueKind == JsonValueKind.Number ? p.GetDouble() : 0;
-                Change.Text = (pc >= 0 ? "▲ " : "▼ ") + Math.Abs(pc).ToString("0.00") + " % 24 h";
+                Change.Text = (pc >= 0 ? "▲ " : "▼ ") + Math.Abs(pc).ToString("0.00") + " %";
                 Change.Foreground = pc >= 0 ? UpBrush : DownBrush;
                 ToolTip.SetTip(Root, $"Haut 24 h : {Fmt(Num(m, "high_24h"), cur)}\nBas 24 h : {Fmt(Num(m, "low_24h"), cur)}");
             }
