@@ -61,12 +61,9 @@
             </Grid>
 
             <!-- Cours et variation sur 24 h -->
-            <Grid ColumnDefinitions="*,Auto" Margin="0,2,0,0">
-                <TextBlock x:Name="Price" Text="…" Foreground="#F3EDED" FontSize="30" FontWeight="SemiBold"
-                           FontFeatures="+tnum" TextTrimming="CharacterEllipsis"/>
-                <TextBlock Grid.Column="1" x:Name="Change" Text="" FontSize="13" FontWeight="SemiBold" Margin="8,0,0,0"
-                           VerticalAlignment="Center" FontFeatures="+tnum"/>
-            </Grid>
+            <TextBlock x:Name="Price" Text="…" Foreground="#F3EDED" FontSize="30" FontWeight="SemiBold"
+                       Margin="0,2,0,0" FontFeatures="+tnum" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="Change" Text="" FontSize="13" FontWeight="SemiBold" FontFeatures="+tnum"/>
 
             <!-- Courbe des dernières 24 heures -->
             <Canvas x:Name="Chart" Height="84" Margin="0,4,0,4" ClipToBounds="True">
