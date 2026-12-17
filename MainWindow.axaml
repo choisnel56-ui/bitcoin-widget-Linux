@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="BitcoinWidget.MainWindow"
-        Title="Bitcoin" Width="326" SizeToContent="Height"
+        Title="Bitcoin" Width="280" SizeToContent="Height"
         WindowDecorations="None" CanResize="False" Topmost="True"
         Background="Transparent" TransparencyLevelHint="Transparent"
         Icon="/Assets/bitcoin-widget.png">
